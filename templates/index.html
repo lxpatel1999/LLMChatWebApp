@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Azure OpenAI Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Azure OpenAI Chat</h1>
+
+    <div id="chat" class="chat"></div>
+
+    <form id="form" class="input-row">
+      <input id="message" type="text" placeholder="Type your message..." autocomplete="off" required />
+      <button type="submit">Send</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </form>
+  </main>
+
+  <script>
+    const chatDiv = document.getElementById('chat');
+    const form = document.getElementById('form');
+    const input = document.getElementById('message');
+    const resetBtn = document.getElementById('reset');
+
+    function addLine(who, text) {
+      const p = document.createElement('p');
+      p.innerHTML = `<strong>${who}:</strong> ${text}`;
+      chatDiv.appendChild(p);
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = input.value.trim();
+      if (!msg) return;
+      addLine('You', msg);
+      input.value = '';
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Request failed');
+        addLine('Assistant', data.reply);
+      } catch (err) {
+        addLine('Error', err.message);
+      }
+    });
+
+    resetBtn.addEventListener('click', async () => {
+      await fetch('/reset', { method: 'POST' });
+      chatDiv.innerHTML = '';
+      addLine('System', 'Chat reset.');
+    });
+  </script>
+</body>
+</html>

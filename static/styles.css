@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; margin: 0; }
+.container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin: 0 0 1rem; font-size: 1.4rem; }
+.chat {
+  border: 1px solid #ccc; border-radius: 8px;
+  padding: 0.75rem; height: 55vh; overflow-y: auto;
+  background: rgba(0,0,0,0.03);
+}
+.input-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+input[type="text"] { flex: 1; padding: 0.6rem 0.7rem; border-radius: 6px; border: 1px solid #ccc; }
+button { padding: 0.6rem 0.9rem; border-radius: 6px; border: 1px solid #888; cursor: pointer; }
+button.secondary { background: transparent; }
+p { margin: 0.4rem 0; line-height: 1.4; }
+strong { margin-right: 0.25rem; }
